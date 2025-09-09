@@ -1,0 +1,39 @@
+{
+  "name": "Kan",
+  "package": "xyz.mxue.app.kan",
+  "description": "开源 Trello 替代品",
+  "homepage": "https://github.com/kanbn/kan",
+  "author": "kanbn",
+  "app_features": [],
+  "subdomain": "kan",
+  "version": "0.0.1",
+  "iconPath": "icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "kan_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    },
+    "postgres_5432_5432": {
+      "use": false
+    }
+  },
+  "image_ghcr.io_kanbn_kan_latest": {
+    "originalImage": "ghcr.io/kanbn/kan:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/kanbn/kan:a31b2af81ec678c6",
+    "timestamp": "2025-09-09T15:39:06.639Z"
+  },
+  "image_postgres_15": {
+    "originalImage": "postgres:15",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:3842b3f7123a7474",
+    "timestamp": "2025-09-09T15:43:19.662Z"
+  },
+  "postgres_volume_kan_postgres_data_/var/lib/postgresql/data_action": "emptyDir",
+  "postgres_volume_/var/lib/postgresql/data_location": "app_data"
+}

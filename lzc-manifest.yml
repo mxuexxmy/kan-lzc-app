@@ -1,0 +1,34 @@
+lzc-sdk-version: "0.1"
+name: Kan
+package: xyz.mxue.app.kan
+version: 0.0.1
+description: 开源 Trello 替代品
+homepage: https://github.com/kanbn/kan
+author: kanbn
+application:
+  subdomain: kan
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://kan.xyz.mxue.app.kan.lzcapp:3000/
+services:
+  kan:
+    image: registry.lazycat.cloud/mxuexxmy/kanbn/kan:a31b2af81ec678c6
+    environment:
+      - NEXT_PUBLIC_BASE_URL=https://kan.${LAZYCAT_BOX_NAME}.heiyu.space
+      - BETTER_AUTH_SECRET=nvRv4jvWygyjagDP5JlgRnoCuFCLREKEKIVDB9RU+pw=
+      - POSTGRES_URL=postgresql://kan:lazycatkan@postgres:5432/kan_db
+      - NEXT_PUBLIC_ALLOW_CREDENTIALS=true
+    depends_on:
+      - postgres
+  postgres:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:3842b3f7123a7474
+    environment:
+      - POSTGRES_DB=kan_db
+      - POSTGRES_USER=kan
+      - POSTGRES_PASSWORD=lazycatkan
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
